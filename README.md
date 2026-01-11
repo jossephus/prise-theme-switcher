@@ -26,15 +26,29 @@ ui.setup({
 })
 ```
 
+## Configuration Options
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `default_theme` | string | `"gruvbox"` | Theme to load on startup |
+| `available_themes` | string[] | Predefined list | List of available theme names |
+| `show_theme_name` | boolean | `true` | Show current theme in status bar |
+
 ## Usage
 
 ```lua
 local theme_switcher = require("prise-theme-switcher")
 
--- Switch to next theme
+-- Cycle to next theme and apply it
+theme_switcher.cycle_next()
+
+-- Cycle to previous theme and apply it
+theme_switcher.cycle_prev()
+
+-- Switch to next theme (without applying)
 theme_switcher.next_theme()
 
--- Switch to previous theme
+-- Switch to previous theme (without applying)
 theme_switcher.prev_theme()
 
 -- Switch to specific theme
@@ -43,8 +57,11 @@ theme_switcher.set_theme("catppuccin_mocha")
 -- Get current theme name
 local current = theme_switcher.get_current_theme()
 
--- Get formatted string for top_bar
-local formatted = theme_switcher.format()  -- " gruvbox "
+-- Get current theme colors table
+local colors = theme_switcher.get_current_theme_colors()
+
+-- Get formatted string for status bar
+local formatted, color = theme_switcher.format()  -- " gruvbox ", "#458588"
 ```
 
 ## Available Themes
@@ -64,16 +81,18 @@ The plugin doesn't register keybinds automatically. Add them to your config:
 ```lua
 keybinds = {
   ["<leader>tn"] = function()
-    require("prise-theme-switcher").next_theme()
+    require("prise-theme-switcher").cycle_next()
   end,
   ["<leader>tp"] = function()
-    require("prise-theme-switcher").prev_theme()
+    require("prise-theme-switcher").cycle_prev()
   end,
 }
 ```
 
 ## Example Output
 
+The theme name appears in the status bar with accent color styling:
+
 ```
- gruvbox          (Shows current theme name)
+ gruvbox          (Shows current theme name in accent color)
 ```
